@@ -1,5 +1,5 @@
 ; GCC's Assembler is scary :(
-; TODO: make this use multiboot2 if multiboot1 is not useful enough.
+; TODO: make a custom bootloader so i can actually release the ISO/IMG Images
 MBALIGN  equ  1 << 0
 MEMINFO  equ  1 << 1
 VIDEOINFO equ 1 << 2
@@ -159,9 +159,17 @@ ISR_NOERRCODE 1
 ISR_NOERRCODE 2
 
 isr3:
-    push dword 0
+    pushad
+    cld    ; C code following the sysV ABI requires DF to be clear on function entry
+    add esp, 32
+    isrstack:
     push dword 3
-    call interrupt_break_wrapper
+    push dword 0
+    call breakpoint_handler
+    israfter:
+    sub esp, 24 ; this is probably a case of 'Failing to understand the bigger picture' But what do i know?
+    popad
+    isrdebug:
     iret
 
 ISR_NOERRCODE 4

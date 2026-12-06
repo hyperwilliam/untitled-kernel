@@ -70,7 +70,7 @@ void code_exception_handler(uint32_t callAddr, uint32_t interrupt, uint32_t erro
     kpanic(errstrs[interrupt]);
 }
 
-void breakpoint_handler(uint32_t callAddr, uint32_t interrupt, uint32_t errorcode) {
+void breakpoint_handler(uint32_t errorcode, uint32_t interrupt, uint32_t callAddr) {
     printf_early(errstrs[interrupt]);
 }
 
