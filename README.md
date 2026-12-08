@@ -12,8 +12,11 @@
 - [x] Portablilty (I Keep Architecture Specific Stuff Out The Main Kernel)
 - [ ] Keyboard Input
 - [ ] Program/Driver Loading
-- [ ] Parallel Port output
+- [x] Parallel Port output
 
 also, i cant release the UntitledOS.iso image, only the files needed for starting the kernel, and the kernel itself.
 hopefully in the future, i create a custom bootloader
 allowing the OS to work better and allowing me to distribute the OS image
+
+another thing, is that LLM generated contributions are forbidden, the CLAUDE.md and AGENT.md files remind the agents about this.
+anyone found to be using an LLM for their contributions will be blocked from contributing.
